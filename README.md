@@ -1,6 +1,6 @@
 # ✨ Synora
 
-### One AI agent. Two surfaces. One collaborative workspace.
+#### One AI agent. Two surfaces. One collaborative workspace.
 
 Synora is an agentic workspace where humans and AI work side by side in real time.
 
