@@ -1,7 +1,7 @@
-"useclient";
+"use client";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
 import { Button } from "./ui/button";
 import {
   OrganizationSwitcher,
@@ -24,7 +24,7 @@ const SiteHeader = () => {
         className="flex items-center"
       >
         <Image
-          src="/brand/logo-navbar-dark.png"
+          src="/brand/logo"
           alt="OutPost"
           width={314}
           height={160}
@@ -56,12 +56,12 @@ const SiteHeader = () => {
       )}
       <div className="flex items-center gap-3">
         <Show when="signed-out">
-          <SignInButton mode="modal">
+          <SignInButton mode="modal" forceRedirectUrl="/dashboard">
             <Button variant="ghost" size="sm">
               Sign in
             </Button>
           </SignInButton>
-          <SignUpButton mode="modal">
+          <SignUpButton mode="modal" forceRedirectUrl="/dashboard">
             <Button size="sm">Get Started</Button>
           </SignUpButton>
         </Show>

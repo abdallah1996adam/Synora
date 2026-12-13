@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@prisma/client": "^7.10.1",
+    "@prisma/prisma7": "^7.10.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
