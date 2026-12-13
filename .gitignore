@@ -12,8 +12,10 @@
 node_modules/
 node_modules
 
+# Local environment variables (keep a safe template committable)
 .env
-.env.local
+.env.*
+!.env.example
 dist/
 build/
 .next/
@@ -39,12 +41,33 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-/.env*
-.env*
-
 # vercel
 .vercel
+
+# Local credentials and signing keys
+.aws/
+.ssh/
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+id_rsa
+id_ecdsa
+id_ed25519
+id_dsa
+**/credentials*.json
+**/secrets*.json
+**/service-account*.json
+**/firebase-adminsdk*.json
+
+# Prisma skill-sync copies for local coding assistants
+.agents/skills/
+.claude/skills/
+.cursor/skills/
+.devin/skills/
+skills-lock.json
 
 # typescript
 *.tsbuildinfo
