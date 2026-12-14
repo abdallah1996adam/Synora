@@ -4,6 +4,16 @@ import { redirect } from "next/navigation";
 const DashBoard = async () => {
   const user = await checkUser();
   if (!user) redirect("/sign-in");
-  return <div>Dashboard</div>;
+  return (
+    <div className="p-8">
+      <h1 className="text-2txl font-semibold">
+        {" "}
+        welcome,{user.name ?? user.email}
+      </h1>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Your user id in our database: {user.id}
+      </p>
+    </div>
+  );
 };
 export default DashBoard;
