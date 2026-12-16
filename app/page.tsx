@@ -10,9 +10,10 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { landingContent } from "@/app/_data/landing";
 import { Button } from "@/components/ui/button";
+import { PricingTable } from "@clerk/nextjs";
 
 function CanvasMock() {
   const copy = landingContent.mocks.canvas;
@@ -25,9 +26,7 @@ function CanvasMock() {
             <span
               key={type}
               className={`rounded-md px-2 py-1 text-[9px] font-medium ${
-                index === 0
-                  ? "bg-primary/15 text-[#6f4500]"
-                  : "text-[#756e63]"
+                index === 0 ? "bg-primary/15 text-[#6f4500]" : "text-[#756e63]"
               }`}
             >
               {type}
@@ -137,8 +136,7 @@ function TeamBoardMock() {
             </div>
           ))}
           <div className="ml-2 flex items-center gap-1 rounded-full bg-primary/10 px-2 py-1 text-[8px] font-medium text-primary">
-            <Users className="size-2.5" />
-            3
+            <Users className="size-2.5" />3
           </div>
         </div>
       </div>
@@ -157,8 +155,7 @@ function TeamBoardMock() {
             <div className="space-y-2">
               {[0, 1].map((cardIndex) => {
                 const titleIndex = columnIndex * 2 + cardIndex;
-                const isCollaborative =
-                  columnIndex === 1 && cardIndex === 0;
+                const isCollaborative = columnIndex === 1 && cardIndex === 0;
 
                 return (
                   <div
@@ -221,6 +218,8 @@ const featureMocks = {
 export default function Home() {
   const { hero, audiences, howItWorks, features, pricing, closing, footer } =
     landingContent;
+  const PRISING_TABS =
+    "rounded-full px-5 py-1.5 data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark!data-active:text-primary-foreground";
 
   return (
     <main>
@@ -369,9 +368,7 @@ export default function Home() {
                   className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20"
                 >
                   <div
-                    className={
-                      index % 2 === 1 ? "lg:order-2" : "lg:order-1"
-                    }
+                    className={index % 2 === 1 ? "lg:order-2" : "lg:order-1"}
                   >
                     <div className="mb-5 flex size-10 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary">
                       <Icon className="size-5" aria-hidden="true" />
@@ -399,9 +396,7 @@ export default function Home() {
                   </div>
 
                   <div
-                    className={
-                      index % 2 === 1 ? "lg:order-1" : "lg:order-2"
-                    }
+                    className={index % 2 === 1 ? "lg:order-1" : "lg:order-2"}
                   >
                     <Mock />
                   </div>
@@ -416,7 +411,7 @@ export default function Home() {
         className="border-y border-border bg-card/30 px-6 py-24 sm:py-32"
         aria-labelledby="pricing-heading"
       >
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.22em] text-primary">
             {pricing.eyebrow}
           </p>
@@ -429,17 +424,31 @@ export default function Home() {
           <p className="mt-5 text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
             {pricing.description}
           </p>
-
-          <div className="mt-10 rounded-2xl border border-dashed border-primary/40 bg-background/70 p-10">
-            <div className="mx-auto flex size-12 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
-              <span className="font-mono text-xs">?</span>
-            </div>
-            <h3 className="mt-5 text-xl font-semibold">{pricing.placeholder}</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {pricing.note}
-            </p>
-          </div>
         </div>
+
+        {/* Clerk's PricingTable needs ~20rem per card. The heading above is
+            intentionally narrow, so the tabs get their own container. Personal
+            stays at 2-card width; Team needs 3-card width or its third card
+            wraps to a second row and looks misaligned. */}
+        <Tabs
+          defaultValue="user"
+          className="mx-auto max-w-5xl items-center gap-10"
+        >
+          <TabsList className="h-auto rounded-full border border-white/10 bg-white/p-1">
+            <TabsTrigger value="user" className={PRISING_TABS}>
+              Personal
+            </TabsTrigger>
+            <TabsTrigger value="organisation" className={PRISING_TABS}>
+              Team
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="user" className="mx-auto w-full max-w-3xl">
+            <PricingTable for="user" />
+          </TabsContent>
+          <TabsContent value="organisation" className="w-full">
+            <PricingTable for="organization" />
+          </TabsContent>
+        </Tabs>
       </section>
 
       <section className="topo-bg px-6 py-24 sm:py-32">

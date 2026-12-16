@@ -1,22 +1,24 @@
 "use client";
-import React from "react";
+
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "./ui/button";
+import { usePathname } from "next/navigation";
 import {
-  OrganizationSwitcher,
   Show,
   SignInButton,
   SignUpButton,
-  useAuth,
   UserButton,
+  OrganizationSwitcher,
+  useAuth,
 } from "@clerk/nextjs";
-import { usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { PlanButton } from "@/components/PlanButton";
 
-const SiteHeader = () => {
-  const pathName = usePathname();
+export function SiteHeader() {
+  const pathname = usePathname();
   const { isSignedIn } = useAuth();
-  const isLandingPage = pathName === "/";
+  const isLandingPage = pathname === "/";
+
   return (
     <header className="fixed inset-x-0 top-0 z-20 flex h-18 items-center justify-between border-b border-white/6 bg-background/70 px-6 backdrop-blur-md md:px-10">
       <Link
@@ -24,8 +26,8 @@ const SiteHeader = () => {
         className="flex items-center"
       >
         <Image
-          src="/brand/logo"
-          alt="OutPost"
+          src="/brand/logo-navbar-dark.png"
+          alt="Outpost"
           width={314}
           height={160}
           className="h-9 w-auto"
@@ -56,30 +58,30 @@ const SiteHeader = () => {
       )}
       <div className="flex items-center gap-3">
         <Show when="signed-out">
-          <SignInButton mode="modal" forceRedirectUrl="/dashboard">
+          <SignInButton mode="modal">
             <Button variant="ghost" size="sm">
               Sign in
             </Button>
           </SignInButton>
-          <SignUpButton mode="modal" forceRedirectUrl="/dashboard">
-            <Button size="sm">Get Started</Button>
+          <SignUpButton mode="modal">
+            <Button size="sm">Get started</Button>
           </SignUpButton>
         </Show>
         <Show when="signed-in">
           <OrganizationSwitcher
             afterCreateOrganizationUrl="/dashboard"
             afterSelectOrganizationUrl="/dashboard"
-          ></OrganizationSwitcher>
-          {isLandingPage && (
+          />
+          {isLandingPage ? (
             <Button asChild size="sm">
-              <Link href="/dashboard">DashBoard</Link>
+              <Link href="/dashboard">Dashboard</Link>
             </Button>
+          ) : (
+            <PlanButton />
           )}
-          <UserButton></UserButton>
+          <UserButton />
         </Show>
       </div>
     </header>
   );
-};
-
-export default SiteHeader;
+}

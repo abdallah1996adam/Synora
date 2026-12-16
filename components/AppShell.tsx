@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import SiteHeader from "./SiteHeader";
+import { SiteHeader } from "./SiteHeader";
 import React from "react";
 
 const AppShell = ({ children }: { children: React.ReactNode }) => {
