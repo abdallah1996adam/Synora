@@ -1,6 +1,6 @@
 import "server-only";
 
-import { prisma } from "@/lib/generated/prisma";
+import { prisma } from "@/lib/prisma";
 import { currentUser } from "@clerk/nextjs/server";
 
 export async function checkUser() {
