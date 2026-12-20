@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { useTranslate } from "@/components/LocaleProvider";
 
 // Thin wrapper around a Server Action for client-triggered mutations (button clicks, form
 // submits) — data/loading/error state plus an automatic error toast, without a full caching
@@ -9,6 +10,7 @@ import { toast } from "sonner";
 export function useFetch<T, Args extends unknown[]>(
   cb: (...args: Args) => Promise<T>,
 ) {
+  const t = useTranslate();
   const [data, setData] = useState<T | undefined>(undefined);
   const [loading, setLoading] = useState<boolean | null>(null);
   const [error, setError] = useState<Error | null>(null);
@@ -25,7 +27,7 @@ export function useFetch<T, Args extends unknown[]>(
     } catch (err) {
       const e = err as Error;
       setError(e);
-      toast.error(e.message);
+      toast.error(t(e.message));
     } finally {
       setLoading(false);
     }

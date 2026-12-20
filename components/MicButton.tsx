@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { toast } from "sonner";
 import { Mic, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLocale, useTranslate } from "@/components/LocaleProvider";
 
-// The browser's built-in speech recognition (Chrome, Edge, Safari). TypeScript doesn't ship
-// its types, so only the parts we use are declared here.
+type RecognitionResult = ArrayLike<{ transcript: string }>;
 type Recognition = {
   continuous: boolean;
   interimResults: boolean;
   lang: string;
-  onresult: (event: {
-    results: ArrayLike<ArrayLike<{ transcript: string }>>;
-  }) => void;
+  onresult: (event: { results: ArrayLike<RecognitionResult> }) => void;
+  onerror: (event: { error: string }) => void;
   onend: () => void;
   start: () => void;
   stop: () => void;
@@ -28,12 +28,10 @@ function getRecognition() {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition;
 }
 
-// Support is only knowable in the browser; the server renders no button (e.g. Firefox never shows it).
 const noopSubscribe = () => () => {};
 const isSupported = () => getRecognition() !== undefined;
 const isSupportedOnServer = () => false;
 
-// Dictates into a text box: what you say is appended to the current text, and stays editable.
 export function MicButton({
   value,
   onChange,
@@ -52,38 +50,86 @@ export function MicButton({
   );
   const [listening, setListening] = useState(false);
   const recognitionRef = useRef<Recognition | null>(null);
+  const { locale } = useLocale();
+  const t = useTranslate();
 
-  useEffect(() => () => recognitionRef.current?.abort(), []);
+  useEffect(
+    () => () => recognitionRef.current?.abort(),
+    [],
+  );
 
-  if (!supported) return null;
+  useEffect(() => {
+    if (!disabled || !listening) return;
+    recognitionRef.current?.abort();
+    setListening(false);
+  }, [disabled, listening]);
 
   const toggle = () => {
     if (listening) {
       recognitionRef.current?.stop();
       return;
     }
+
     const Recognition = getRecognition();
     if (!Recognition) return;
 
     const recognition = new Recognition();
     recognition.continuous = true;
     recognition.interimResults = true;
-    recognition.lang = navigator.language;
+    recognition.lang = locale === "fr" ? "fr-FR" : "en-US";
 
-    const base = value.trim() ? `${value.trim()} ` : "";
+    const base = value.trim();
     recognition.onresult = (event) => {
+      // The API reports the full result list each time. Rebuild the text from that list so
+      // interim corrections replace the previous draft instead of getting appended twice.
       const spoken = Array.from(
         event.results,
-        (result) => result[0].transcript,
-      ).join("");
-      onChange(base + spoken);
+        (result) => result[0]?.transcript ?? "",
+      )
+        .join("")
+        .trim();
+      onChange([base, spoken].filter(Boolean).join(" "));
+    };
+    recognition.onerror = ({ error }) => {
+      setListening(false);
+      const message =
+        error === "not-allowed" || error === "service-not-allowed"
+          ? "Microphone permission was denied. Allow microphone access in your browser settings."
+          : error === "audio-capture"
+            ? "No microphone was found. Connect a microphone and try again."
+            : error === "no-speech"
+              ? "No speech was detected. Please try again."
+              : "Speech recognition is unavailable right now. Please try again.";
+      toast.error(t(message));
     };
     recognition.onend = () => setListening(false);
 
     recognitionRef.current = recognition;
-    recognition.start();
-    setListening(true);
+    try {
+      recognition.start();
+      setListening(true);
+    } catch {
+      recognitionRef.current = null;
+      setListening(false);
+      toast.error(t("Speech recognition is unavailable right now. Please try again."));
+    }
   };
+
+  if (!supported) {
+    return (
+      <Button
+        type="button"
+        size="icon"
+        variant="ghost"
+        disabled
+        className={className}
+        aria-label={t("Speech dictation isn't supported by this browser.")}
+        title={t("Speech dictation isn't supported by this browser.")}
+      >
+        <Mic className="size-4" />
+      </Button>
+    );
+  }
 
   return (
     <Button
@@ -93,8 +139,9 @@ export function MicButton({
       onClick={toggle}
       disabled={disabled}
       className={className}
-      aria-label={listening ? "Stop dictation" : "Dictate"}
-      title={listening ? "Stop dictation" : "Dictate"}
+      aria-label={t(listening ? "Stop dictation" : "Dictate")}
+      aria-pressed={listening}
+      title={t(listening ? "Stop dictation" : "Dictate")}
     >
       {listening ? <Square className="size-3.5" /> : <Mic className="size-4" />}
     </Button>

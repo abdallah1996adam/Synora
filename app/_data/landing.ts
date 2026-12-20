@@ -1,6 +1,6 @@
 export const landingContent = {
   hero: {
-    eyebrow: "Early acces",
+    eyebrow: "Early access",
     headlinePrefix: "Synora",
     headlineRest: "for whatever you're building",
     subtitle:

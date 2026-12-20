@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useEditor, useIsEditing } from "tldraw";
+import { useTranslate } from "@/components/LocaleProvider";
 import {
   HEADER_HEIGHT,
   ROW_HEIGHT,
@@ -11,6 +12,7 @@ import {
 
 export function EntityTableComponent({ shape }: { shape: EntityTableShape }) {
   const editor = useEditor();
+  const t = useTranslate();
   // Editing state is a tldraw signal; useIsEditing subscribes to it so this re-renders on change.
   const isEditing = useIsEditing(shape.id);
   const [editingRowId, setEditingRowId] = useState<string | null>(null);
@@ -91,7 +93,7 @@ export function EntityTableComponent({ shape }: { shape: EntityTableShape }) {
                     }
                     onKeyDown={doneOnEnter}
                     className="min-w-0 flex-1 bg-transparent outline-none"
-                    placeholder="column_name"
+                    placeholder={t("column_name")}
                     autoFocus
                   />
                   <input
@@ -101,18 +103,18 @@ export function EntityTableComponent({ shape }: { shape: EntityTableShape }) {
                     }
                     onKeyDown={doneOnEnter}
                     className="w-24 shrink-0 bg-transparent text-right text-muted-foreground outline-none"
-                    placeholder="type"
+                    placeholder={t("type")}
                   />
                   <button
                     onClick={() => setEditingRowId(null)}
-                    title="Done editing row"
+                    title={t("Done editing row")}
                     className="text-muted-foreground hover:text-foreground"
                   >
                     ✓
                   </button>
                   <button
                     onClick={() => setRows(rows.filter((r) => r.id !== row.id))}
-                    title="Remove row"
+                    title={t("Remove row")}
                     className="text-muted-foreground hover:text-destructive"
                   >
                     ×
@@ -123,7 +125,7 @@ export function EntityTableComponent({ shape }: { shape: EntityTableShape }) {
                   <span
                     className={`flex-1 truncate ${row.name ? "" : "italic text-muted-foreground/60"}`}
                   >
-                    {row.name || "unnamed column"}
+                    {row.name || t("unnamed column")}
                   </span>
                   <span className="text-muted-foreground">{row.dataType}</span>
                 </>
@@ -138,7 +140,7 @@ export function EntityTableComponent({ shape }: { shape: EntityTableShape }) {
           onClick={addRow}
           className="absolute inset-x-0 top-full mt-1 rounded-md border border-white/15 bg-card py-1 text-xs text-muted-foreground shadow-lg hover:bg-white/5 hover:text-foreground"
         >
-          + Add row
+          + {t("Add row")}
         </button>
       )}
     </div>
@@ -157,6 +159,7 @@ function KeyBadge({
   editing: boolean;
   onToggle: () => void;
 }) {
+  const t = useTranslate();
   const color =
     label === "PK"
       ? "bg-primary/20 text-primary"
@@ -170,7 +173,7 @@ function KeyBadge({
   return (
     <button
       onClick={onToggle}
-      title={label === "PK" ? "Toggle primary key" : "Toggle foreign key"}
+      title={t(label === "PK" ? "Toggle primary key" : "Toggle foreign key")}
       className={`rounded px-1 text-[10px] font-medium ${on ? color : "text-muted-foreground/40 hover:text-muted-foreground"}`}
     >
       {label}

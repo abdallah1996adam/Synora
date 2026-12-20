@@ -15,6 +15,7 @@ import { MicButton } from "@/components/MicButton";
 import { useUpgradeDialog } from "@/components/UpgradeDialog";
 import { PROMPT_LIMIT_ERROR, UPGRADE_REASONS } from "@/lib/plan-limits";
 import { submitOnEnter } from "@/lib/utils";
+import { useTranslate } from "@/components/LocaleProvider";
 
 export function AgentChatPanel({
   chat,
@@ -26,6 +27,7 @@ export function AgentChatPanel({
   const [input, setInput] = useState("");
   const { messages, sendMessage, stop, status, error } = chat;
   const openUpgrade = useUpgradeDialog();
+  const t = useTranslate();
 
   const isBusy = status === "submitted" || status === "streaming";
 
@@ -66,9 +68,7 @@ export function AgentChatPanel({
           <div className="flex-1 space-y-3 overflow-y-auto p-4">
             {messages.length === 0 ? (
               <p className="text-sm text-muted-foreground">
-                Ask the agent to draw a diagram, write or edit the doc, or both.
-                Say &ldquo;in the doc&rdquo; or &ldquo;on the canvas&rdquo; to
-                keep it to one side.
+                {t('Ask the agent to draw a diagram, write or edit the doc, or both. Say "in the doc" or "on the canvas" to keep it to one side.')}
               </p>
             ) : (
               messages.map((message) => (
@@ -90,7 +90,7 @@ export function AgentChatPanel({
                               className={`h-3 w-3 shrink-0 text-blue-400/60 ${isStreaming ? "animate-pulse" : ""}`}
                             />
                             <span className="text-[10px] font-medium uppercase tracking-wider text-blue-400/50">
-                              {part.text ? "Agent reasoning" : "Thinking..."}
+                              {t(part.text ? "Agent reasoning" : "Thinking...")}
                             </span>
                           </div>
                           {part.text && (
@@ -132,24 +132,24 @@ export function AgentChatPanel({
                   <span className="size-1 animate-bounce rounded-full bg-muted-foreground [animation-delay:-0.15s]" />
                   <span className="size-1 animate-bounce rounded-full bg-muted-foreground" />
                 </span>
-                Thinking...
+                {t("Thinking...")}
               </p>
             )}
             {error && (
               <p className="rounded-md border border-white/10 bg-white/3 px-3 py-2 text-xs text-muted-foreground">
                 {error.message.includes(PROMPT_LIMIT_ERROR) ? (
                   <>
-                    You&apos;re out of agent prompts this month.{" "}
+                    {t("You're out of agent prompts this month.")} {" "}
                     <button
                       type="button"
                       onClick={() => openUpgrade(UPGRADE_REASONS.prompts)}
                       className="font-medium text-primary hover:underline"
                     >
-                      Upgrade
+                      {t("Upgrade")}
                     </button>
                   </>
                 ) : (
-                  "Something went wrong. Try sending that again."
+                  t("Something went wrong. Try sending that again.")
                 )}
               </p>
             )}
@@ -160,7 +160,7 @@ export function AgentChatPanel({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={submitOnEnter(handleSend)}
-              placeholder="Ask the agent..."
+              placeholder={t("Ask the agent...")}
               rows={1}
               disabled={!isReady}
               className="max-h-32 flex-1 resize-none rounded-md border border-white/10 bg-transparent px-3 py-2 text-sm outline-none focus:border-ring disabled:opacity-50"
@@ -175,6 +175,7 @@ export function AgentChatPanel({
                 size="icon"
                 onClick={handleSend}
                 disabled={!input.trim() || !isReady}
+                aria-label={t("Send message")}
               >
                 <Send className="size-4" />
               </Button>

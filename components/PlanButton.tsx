@@ -8,6 +8,7 @@ import {
 } from "@clerk/nextjs/experimental";
 import { getActivePromptUsage } from "@/actions/usage";
 import { useUpgradeDialog } from "@/components/UpgradeDialog";
+import { useTranslate } from "@/components/LocaleProvider";
 
 type Usage = Awaited<ReturnType<typeof getActivePromptUsage>>;
 
@@ -32,6 +33,7 @@ export function PlanButton({
   const { data: subscription } = useSubscription({ for: payerType });
   const [usage, setUsage] = useState<Usage>(null);
   const openUpgrade = useUpgradeDialog();
+  const t = useTranslate();
 
   // Refetch when switching between the personal account and an org, and after agent responses.
   useEffect(() => {
@@ -53,18 +55,24 @@ export function PlanButton({
   const planName =
     subscription?.subscriptionItems.find(
       (item) => item.status === "active" && !item.plan.isDefault,
-    )?.plan.name ?? "Free";
+    )?.plan.name ?? t("Free");
 
   const upgrade = () =>
     openUpgrade({
-      title: isOut ? "You're out of agent prompts" : "Get more agent prompts",
-      description: `You've used ${used} of ${limit} prompts this month. Upgrade for more.`,
+      title: t(isOut ? "You're out of agent prompts" : "Get more agent prompts"),
+      description: t(
+        "You've used {used} of {limit} prompts this month. Upgrade for more.",
+      )
+        .replace("{used}", String(used))
+        .replace("{limit}", String(limit)),
     });
 
   const usageButton = (
     <button
       type="button"
-      title={`${used.toLocaleString()} of ${limit.toLocaleString()} agent prompts used this month`}
+      title={t("{used} of {limit} agent prompts used this month")
+        .replace("{used}", used.toLocaleString())
+        .replace("{limit}", limit.toLocaleString())}
       onClick={isPaid ? undefined : upgrade}
       className="flex h-full items-center gap-2.5 px-3 transition-colors hover:bg-white/5"
     >
@@ -99,7 +107,7 @@ export function PlanButton({
           onClick={upgrade}
           className="h-full border-l border-white/10 px-3 font-medium text-primary transition-colors hover:bg-primary/10"
         >
-          Upgrade
+          {t("Upgrade")}
         </button>
       )}
     </div>

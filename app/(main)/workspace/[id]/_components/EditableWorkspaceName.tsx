@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { updateWorkspace } from "@/actions/workspace";
 import { useFetch } from "@/hooks/use-fetch";
+import { useTranslate } from "@/components/LocaleProvider";
 
 export function EditableWorkspaceName({
   workspaceId,
@@ -13,6 +14,7 @@ export function EditableWorkspaceName({
 }) {
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(initialName);
+  const t = useTranslate();
   const { fn: updateWorkspaceFn } = useFetch(updateWorkspace);
 
   const commit = async () => {
@@ -48,6 +50,8 @@ export function EditableWorkspaceName({
   return (
     <button
       onClick={() => setEditing(true)}
+      aria-label={t("Edit workspace name")}
+      title={t("Edit workspace name")}
       className="rounded-md px-1.5 py-0.5 text-sm font-medium transition-colors hover:bg-accent"
     >
       {name}

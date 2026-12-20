@@ -28,6 +28,7 @@ import { AddEntityTableButton } from "@/components/EntityTable/AddEntityTableBut
 import { snapArrowBindingToRow } from "@/components/EntityTable/SnapArrowToRow";
 import { useWorkspaceEditors } from "@/components/WorkspaceEditorsContext";
 import { colorForUser } from "@/lib/utils";
+import { useLocale } from "@/components/LocaleProvider";
 
 const SAVE_DEBOUNCE_MS = 1000;
 
@@ -83,6 +84,7 @@ export function CanvasEditor({
   const saveTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { setCanvasEditor } = useWorkspaceEditors();
   const { user } = useUser();
+  const { locale } = useLocale();
 
   // Gives other collaborators this user's real name/avatar on their cursor instead of "New User".
   // Memoized on primitives because useSync reconnects whenever the users object changes.
@@ -171,6 +173,7 @@ export function CanvasEditor({
         onMount={handleMount}
         components={components}
         colorScheme="dark"
+        locale={locale}
         shapeUtils={shapeUtils}
         licenseKey={process.env.NEXT_PUBLIC_TLDRAW_LICENSE_KEY}
       />

@@ -2,8 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { LayoutGrid } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { fr } from "date-fns/locale";
 import type { WorkspaceStatus } from "@/lib/generated/prisma/enums";
 import { statusTitle } from "@/lib/workspace-status";
+import { translate, type Locale } from "@/lib/translations";
 
 export type WorkspaceCardData = {
   id: string;
@@ -22,11 +24,13 @@ export function WorkspaceCard({
   showStatus = false,
   highlighted = false,
   actions,
+  locale = "en",
 }: {
   workspace: WorkspaceCardData;
   showStatus?: boolean;
   highlighted?: boolean;
   actions?: React.ReactNode;
+  locale?: Locale;
 }) {
   return (
     <div
@@ -57,11 +61,15 @@ export function WorkspaceCard({
         >
           <LayoutGrid className="size-3.5 shrink-0 text-primary" />
           <span className="truncate" suppressHydrationWarning>
-            {showStatus && `${statusTitle(workspace.status)} · `}
-            {formatDistanceToNow(workspace.lastActivity, { addSuffix: true })}
+            {showStatus &&
+              `${translate(locale, statusTitle(workspace.status))} · `}
+            {formatDistanceToNow(workspace.lastActivity, {
+              addSuffix: true,
+              locale: locale === "fr" ? fr : undefined,
+            })}
           </span>
         </span>
-        <CreatorAvatar creator={workspace.creator} />
+        <CreatorAvatar creator={workspace.creator} locale={locale} />
       </div>
 
       {actions}
@@ -69,8 +77,14 @@ export function WorkspaceCard({
   );
 }
 
-function CreatorAvatar({ creator }: { creator: WorkspaceCardData["creator"] }) {
-  const name = creator.name ?? "Unknown";
+function CreatorAvatar({
+  creator,
+  locale,
+}: {
+  creator: WorkspaceCardData["creator"];
+  locale: Locale;
+}) {
+  const name = creator.name ?? translate(locale, "Unknown");
   return creator.imageUrl ? (
     <Image
       src={creator.imageUrl}

@@ -7,6 +7,7 @@ import { useCreateBlockNote } from "@blocknote/react";
 import { BlockNoteView } from "@blocknote/mantine";
 import "@blocknote/mantine/style.css";
 import type { Block } from "@blocknote/core";
+import { en, fr } from "@blocknote/core/locales";
 import { CollaborationExtension } from "@blocknote/core/yjs";
 import { saveDocContent } from "@/actions/doc";
 import type { Prisma } from "@/lib/generated/prisma/client";
@@ -15,6 +16,7 @@ import { useWorkspaceEditors } from "@/components/WorkspaceEditorsContext";
 import type { SupabaseYjsProvider } from "@/lib/supabase-yjs-provider";
 import { toBase64 } from "@/lib/base64";
 import { colorForUser } from "@/lib/utils";
+import { useLocale, useTranslate } from "@/components/LocaleProvider";
 import { outpostDarkTheme } from "@/lib/blocknote-theme";
 
 const SAVE_DEBOUNCE_MS = 1000;
@@ -30,13 +32,14 @@ export function DocEditor({
   initialContent,
   initialState,
 }: DocEditorProps) {
+  const t = useTranslate();
   const { user } = useUser();
   const collab = useCollaborativeDoc(workspaceId, initialState);
 
   if (!collab || !user) {
     return (
       <div className="p-6 text-sm text-muted-foreground">
-        Loading document...
+        {t("Loading document...")}
       </div>
     );
   }
@@ -68,10 +71,12 @@ function CollaborativeEditor({
   provider: SupabaseYjsProvider;
   user: { name: string; color: string };
 }) {
+  const { locale } = useLocale();
   const fragment = doc.getXmlFragment("document-store");
   const editor = useCreateBlockNote({
     extensions: [CollaborationExtension({ fragment, user, provider })],
-  });
+    dictionary: locale === "fr" ? fr : en,
+  }, [locale]);
 
   // Publish the live editor so the Share dialog can export it.
   const { setDocEditor } = useWorkspaceEditors();

@@ -19,6 +19,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { useTranslate } from "@/components/LocaleProvider";
 
 type EditableWorkspace = {
   id: string;
@@ -40,6 +41,7 @@ export function WorkspaceDialog({
   onOpenChange?: (open: boolean) => void;
 }) {
   const [internalOpen, setInternalOpen] = useState(false);
+  const t = useTranslate();
   const isOpen = open ?? internalOpen;
   const setOpen = onOpenChange ?? setInternalOpen;
 
@@ -49,7 +51,7 @@ export function WorkspaceDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {workspace ? "Edit workspace" : "Create a workspace"}
+            {t(workspace ? "Edit workspace" : "Create a workspace")}
           </DialogTitle>
         </DialogHeader>
         {/* Mounted per open, so the fields always start from the current values. */}
@@ -75,6 +77,7 @@ function WorkspaceForm({
     useFetch(updateWorkspace);
   const loading = creating || updating;
   const openUpgrade = useUpgradeDialog();
+  const t = useTranslate();
 
   const handleSubmit = async () => {
     if (workspace) {
@@ -85,7 +88,7 @@ function WorkspaceForm({
     const result = await createWorkspaceFn(name, description);
     if (!result) return;
     if ("limit" in result) return openUpgrade(UPGRADE_REASONS[result.limit]);
-    toast.success("Workspace created !", { duration: 4000 });
+    toast.success(t("Workspace created!"), { duration: 4000 });
     onDone();
     router.refresh();
   };
@@ -93,10 +96,10 @@ function WorkspaceForm({
   return (
     <>
       <div className="space-y-2">
-        <Label htmlFor="workspace-name">Name</Label>
+        <Label htmlFor="workspace-name">{t("Name")}</Label>
         <Input
           id="workspace-name"
-          placeholder="Q1 Marketing Launch"
+          placeholder={t("Q1 Marketing Launch")}
           value={name}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
@@ -105,11 +108,12 @@ function WorkspaceForm({
       </div>
       <div className="space-y-2">
         <Label htmlFor="workspace-description">
-          Description <span className="text-muted-foreground">(optional)</span>
+          {t("Description")} {" "}
+          <span className="text-muted-foreground">({t("optional")})</span>
         </Label>
         <Textarea
           id="workspace-description"
-          placeholder="What's this workspace for?"
+          placeholder={t("What's this workspace for?")}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={3}
@@ -117,7 +121,7 @@ function WorkspaceForm({
       </div>
       <DialogFooter>
         <Button onClick={handleSubmit} disabled={loading || !name.trim()}>
-          {loading ? "Saving..." : workspace ? "Save" : "Create"}
+          {t(loading ? "Saving..." : workspace ? "Save" : "Create")}
         </Button>
       </DialogFooter>
     </>

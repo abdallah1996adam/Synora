@@ -13,11 +13,14 @@ import {
 } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import { PlanButton } from "@/components/PlanButton";
+import { LanguageToggle } from "@/components/LanguageToggle";
+import { useTranslate } from "@/components/LocaleProvider";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { isSignedIn } = useAuth();
   const isLandingPage = pathname === "/";
+  const t = useTranslate();
 
   return (
     <header className="fixed inset-x-0 top-0 z-20 flex h-18 items-center justify-between border-b border-white/6 bg-background/70 px-6 backdrop-blur-md md:px-10">
@@ -27,7 +30,7 @@ export function SiteHeader() {
       >
         <Image
           src="/brand/logo-navbar-dark.png"
-          alt="Outpost"
+          alt="Synora"
           width={314}
           height={160}
           className="h-9 w-auto"
@@ -40,31 +43,32 @@ export function SiteHeader() {
             href="#product"
             className="transition-colors hover:text-foreground"
           >
-            Product
+            {t("Product")}
           </Link>
           <Link
             href="#how-it-works"
             className="transition-colors hover:text-foreground"
           >
-            How it works
+            {t("How it works")}
           </Link>
           <Link
             href="#pricing"
             className="transition-colors hover:text-foreground"
           >
-            Pricing
+            {t("Pricing")}
           </Link>
         </nav>
       )}
       <div className="flex items-center gap-3">
+        <LanguageToggle />
         <Show when="signed-out">
           <SignInButton mode="modal">
             <Button variant="ghost" size="sm">
-              Sign in
+              {t("Sign in")}
             </Button>
           </SignInButton>
-          <SignUpButton mode="modal">
-            <Button size="sm">Get started</Button>
+          <SignUpButton mode="modal" forceRedirectUrl="/dashboard">
+            <Button size="sm">{t("Get started")}</Button>
           </SignUpButton>
         </Show>
         <Show when="signed-in">
@@ -74,7 +78,7 @@ export function SiteHeader() {
           />
           {isLandingPage ? (
             <Button asChild size="sm">
-              <Link href="/dashboard">Dashboard</Link>
+              <Link href="/dashboard">{t("Dashboard")}</Link>
             </Button>
           ) : (
             <PlanButton />

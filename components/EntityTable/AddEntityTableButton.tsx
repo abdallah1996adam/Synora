@@ -1,4 +1,5 @@
 import { useEditor, createShapeId } from "tldraw";
+import { useTranslate } from "@/components/LocaleProvider";
 import {
   TABLE_WIDTH,
   getTableHeight,
@@ -8,6 +9,7 @@ import {
 // One-click create (no click-to-place tool): drops a starter table at the viewport center.
 export function AddEntityTableButton() {
   const editor = useEditor();
+  const t = useTranslate();
 
   const handleClick = () => {
     const center = editor.getViewportPageBounds().center;
@@ -31,7 +33,7 @@ export function AddEntityTableButton() {
   return (
     <button
       onClick={handleClick}
-      title="Add table"
+      title={t("Add table")}
       className="flex size-12 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-white/8 hover:text-foreground"
     >
       <svg

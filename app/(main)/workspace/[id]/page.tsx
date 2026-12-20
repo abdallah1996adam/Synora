@@ -18,6 +18,9 @@ import {
 } from "@/lib/billing";
 import { PlanButton } from "@/components/PlanButton";
 import { WorkspaceEditorsProvider } from "@/components/WorkspaceEditorsContext";
+import { getServerLocale } from "@/lib/server-locale";
+import { translate } from "@/lib/translations";
+import { LanguageToggle } from "@/components/LanguageToggle";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -34,6 +37,8 @@ export default async function WorkspacePage({
   params,
   searchParams,
 }: PageProps<"/workspace/[id]">) {
+  const locale = await getServerLocale();
+  const t = (text: string) => translate(locale, text);
   const { id } = await params;
   const { view: viewParam, prompt } = await searchParams;
   const view = parseViewMode(viewParam);
@@ -98,13 +103,14 @@ export default async function WorkspacePage({
                       : `/workspace/${id}?view=${mode}`
                   }
                 >
-                  {mode === "doc" ? "Document" : mode}
+                  {t(mode === "doc" ? "Document" : mode)}
                 </Link>
               </Button>
             ))}
           </div>
 
           <div className="flex flex-1 items-center justify-end gap-2">
+            <LanguageToggle />
             <PlanButton upgradeOnlyWhenOut />
             <ShareDialog
               workspaceId={id}

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { AgentChatPanel } from "./AgentChatPanel";
 import { useWorkspaceEditors } from "@/components/WorkspaceEditorsContext";
 import { useWorkspaceAgentChat } from "@/hooks/use-workspace-agent-chat";
+import { useTranslate } from "@/components/LocaleProvider";
 
 // Owns the open/closed state for the agent chat panel — needs a client boundary since
 // page.tsx is a server component, so this is the button plus the panel it toggles. The chat
@@ -26,6 +27,7 @@ export function AgentToggleButton({
   const router = useRouter();
   const pathname = usePathname();
   const promptSent = useRef(false);
+  const t = useTranslate();
 
   // A prompt from the dashboard is sent once both editors are ready, so the agent sees both
   // surfaces. It's then dropped from the URL so a refresh doesn't send it again.
@@ -47,7 +49,7 @@ export function AgentToggleButton({
         {isOpen ? (
           <>
             <X className="size-4" />
-            Close
+            {t("Close")}
           </>
         ) : (
           <>
@@ -58,7 +60,7 @@ export function AgentToggleButton({
               height={16}
               className="size-4"
             />
-            Ask Agent
+            {t("Ask Agent")}
           </>
         )}
       </Button>

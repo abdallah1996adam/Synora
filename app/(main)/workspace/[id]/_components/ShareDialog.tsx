@@ -10,6 +10,7 @@ import {
   Share2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslate } from "@/components/LocaleProvider";
 import { setWorkspaceSharing } from "@/actions/workspace";
 import { useFetch } from "@/hooks/use-fetch";
 import { useWorkspaceEditors } from "@/components/WorkspaceEditorsContext";
@@ -71,6 +72,7 @@ export function ShareDialog({
   const shareUrl = `${origin}/shared/${shareToken}`;
 
   const openUpgrade = useUpgradeDialog();
+  const t = useTranslate();
 
   // Close this dialog first: two modal dialogs at once fight over focus.
   const showUpgrade = (reason: LimitError) => {
@@ -88,7 +90,7 @@ export function ShareDialog({
 
   const copyLink = async () => {
     await navigator.clipboard.writeText(shareUrl);
-    toast.success("Link copied");
+    toast.success(t("Link copied"));
   };
 
   // BlockNote's own exporter builds a real text PDF from the live doc. Both libraries are
@@ -112,7 +114,7 @@ export function ShareDialog({
         `${workspaceName} - doc.pdf`,
       );
     } catch {
-      toast.error("Couldn't export the doc");
+      toast.error(t("Couldn't export the doc"));
     } finally {
       setExporting(null);
     }
@@ -123,7 +125,7 @@ export function ShareDialog({
     if (!canvasEditor) return;
     const shapeIds = [...canvasEditor.getCurrentPageShapeIds()];
     if (shapeIds.length === 0) {
-      toast.error("The canvas is empty");
+      toast.error(t("The canvas is empty"));
       return;
     }
 
@@ -150,7 +152,7 @@ export function ShareDialog({
       pdf.addImage(url, "PNG", 0, 0, pageWidth, pageHeight);
       pdf.save(`${workspaceName} - canvas.pdf`);
     } catch {
-      toast.error("Couldn't export the canvas");
+      toast.error(t("Couldn't export the canvas"));
     } finally {
       setExporting(null);
     }
@@ -161,14 +163,16 @@ export function ShareDialog({
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className="gap-1.5">
           <Share2 className="size-4" />
-          Share
+          {t("Share")}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Share &ldquo;{workspaceName}&rdquo;</DialogTitle>
+          <DialogTitle>
+            {t("Share {workspace}").replace("{workspace}", `“${workspaceName}”`)}
+          </DialogTitle>
           <DialogDescription>
-            Anyone in your organization can already open this workspace.
+            {t("Anyone in your organization can already open this workspace.")}
           </DialogDescription>
         </DialogHeader>
 
@@ -179,12 +183,11 @@ export function ShareDialog({
               className="flex flex-col items-start gap-1"
             >
               <span className="flex items-center gap-1.5">
-                Public link
+                {t("Public link")}
                 {!canShare && <Lock className="size-3 text-muted-foreground" />}
               </span>
               <span className="text-xs font-normal text-muted-foreground">
-                Anyone with the link can view the doc and canvas, without
-                signing in.
+                {t("Anyone with the link can view the doc and canvas, without signing in.")}
               </span>
             </Label>
             <Switch
@@ -202,7 +205,7 @@ export function ShareDialog({
                 variant="outline"
                 size="icon"
                 onClick={copyLink}
-                aria-label="Copy link"
+                aria-label={t("Copy link")}
               >
                 <Copy className="size-4" />
               </Button>
@@ -211,8 +214,8 @@ export function ShareDialog({
                 size="icon"
                 onClick={() => updateSharing(true)}
                 disabled={loading ?? false}
-                aria-label="Reset link"
-                title="Reset link (the old link stops working)"
+                aria-label={t("Reset link")}
+                title={t("Reset link (the old link stops working)")}
               >
                 <RotateCcw className="size-4" />
               </Button>
@@ -224,7 +227,7 @@ export function ShareDialog({
 
         <div className="space-y-3">
           <Label className="flex items-center gap-1.5">
-            Export as PDF
+            {t("Export as PDF")}
             {!canExportPdf && <Lock className="size-3 text-muted-foreground" />}
           </Label>
           <div className="grid grid-cols-2 gap-2">
@@ -237,7 +240,7 @@ export function ShareDialog({
               disabled={canExportPdf && (!docEditor || exporting !== null)}
             >
               <FileText className="size-4" />
-              {exporting === "doc" ? "Exporting..." : "Doc"}
+              {t(exporting === "doc" ? "Exporting..." : "Doc")}
             </Button>
             <Button
               variant="outline"
@@ -248,13 +251,15 @@ export function ShareDialog({
               disabled={canExportPdf && (!canvasEditor || exporting !== null)}
             >
               <LayoutGrid className="size-4" />
-              {exporting === "canvas" ? "Exporting..." : "Canvas"}
+              {t(exporting === "canvas" ? "Exporting..." : "Canvas")}
             </Button>
           </div>
           {canExportPdf && (!docEditor || !canvasEditor) && (
             <p className="text-xs text-muted-foreground">
-              Switch to the Both view to export{" "}
-              {!docEditor ? "the doc" : "the canvas"}.
+              {t("Switch to the Both view to export {surface}.").replace(
+                "{surface}",
+                t(!docEditor ? "the doc" : "the canvas"),
+              )}
             </p>
           )}
         </div>

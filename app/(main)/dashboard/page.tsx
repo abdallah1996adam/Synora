@@ -13,10 +13,14 @@ import { Button } from "@/components/ui/button";
 import { WorkspaceDialog } from "../../../components/WorkspaceDialog";
 import { RecentWorkspaces } from "../_components/RecentWorkspaces";
 import { DashboardPrompt } from "../_components/DashboardPrompt";
+import { getServerLocale } from "@/lib/server-locale";
+import { translate } from "@/lib/translations";
 
 const RECENT_COUNT = 4;
 
 export default async function DashboardPage() {
+  const locale = await getServerLocale();
+  const t = (text: string) => translate(locale, text);
   const user = await checkUser();
   if (!user) redirect("/sign-in");
 
@@ -38,7 +42,7 @@ export default async function DashboardPage() {
         <div className="mb-4 flex items-end justify-between gap-4">
           <div>
             <p className="text-xs text-muted-foreground">{orgName}</p>
-            <h2 className="text-lg font-semibold">Recent workspaces</h2>
+            <h2 className="text-lg font-semibold">{t("Recent workspaces")}</h2>
           </div>
           <div className="flex items-center gap-2">
             {workspaces.length > 0 && (
@@ -50,7 +54,7 @@ export default async function DashboardPage() {
               >
                 <Link href="/workspaces">
                   <KanbanSquare className="size-4" />
-                  View board ({workspaces.length})
+                  {t("View board")} ({workspaces.length})
                 </Link>
               </Button>
             )}
@@ -58,7 +62,7 @@ export default async function DashboardPage() {
               trigger={
                 <Button variant="outline" size="sm" className="gap-1.5">
                   <Plus className="size-4" />
-                  New workspace
+                  {t("New workspace")}
                 </Button>
               }
             />
@@ -67,11 +71,10 @@ export default async function DashboardPage() {
 
         {workspaces.length === 0 ? (
           <p className="rounded-xl border border-dashed border-white/10 py-10 text-center text-sm text-muted-foreground">
-            No workspaces yet. Describe what you want to plan above to start
-            one.
+            {t("No workspaces yet. Describe what you want to plan above to start one.")}
           </p>
         ) : (
-          <RecentWorkspaces workspaces={recent} />
+          <RecentWorkspaces workspaces={recent} locale={locale} />
         )}
       </section>
     </div>

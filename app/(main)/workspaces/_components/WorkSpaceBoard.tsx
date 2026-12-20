@@ -35,6 +35,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { translate, type Locale } from "@/lib/translations";
 
 type BoardWorkspace = WorkspaceCardData & { position: number };
 
@@ -54,9 +55,12 @@ function positionBetween(before?: BoardWorkspace, after?: BoardWorkspace) {
 
 export function WorkSpaceBoard({
   workspaces,
+  locale,
 }: {
   workspaces: BoardWorkspace[];
+  locale: Locale;
 }) {
+  const t = (text: string) => translate(locale, text);
   const [items, setItems] = useState(workspaces);
 
   // Re-sync when the server sends a fresh list (e.g. after creating a workspace).
@@ -115,7 +119,7 @@ export function WorkSpaceBoard({
       await moveWorkspace(draggableId, status, position);
     } catch {
       setItems(previous);
-      toast.error("Couldn't move workspace");
+      toast.error(t("Couldn't move workspace"));
     }
   };
 
@@ -130,7 +134,7 @@ export function WorkSpaceBoard({
               className="flex flex-col rounded-lg bg-white/3"
             >
               <div className="flex items-center gap-2 px-3 pt-3 pb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                {column.title}
+                {t(column.title)}
                 <span className="font-normal">{columnWorkspaces.length}</span>
               </div>
               <Droppable droppableId={column.status}>
@@ -156,6 +160,7 @@ export function WorkSpaceBoard({
                           >
                             <WorkspaceCard
                               workspace={workspace}
+                              locale={locale}
                               highlighted={snapshot.isDragging}
                               actions={
                                 <DropdownMenu>
@@ -163,7 +168,7 @@ export function WorkSpaceBoard({
                                     <Button
                                       variant="ghost"
                                       size="icon"
-                                      aria-label="Workspace options"
+                                      aria-label={t("Workspace options")}
                                       className="absolute top-2 right-2 size-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100"
                                     >
                                       <MoreHorizontal className="size-4" />
@@ -176,7 +181,7 @@ export function WorkSpaceBoard({
                                       }
                                     >
                                       <Pencil className="size-4" />
-                                      Edit
+                                      {t("Edit")}
                                     </DropdownMenuItem>
                                     <DropdownMenuItem
                                       variant="destructive"
@@ -185,7 +190,7 @@ export function WorkSpaceBoard({
                                       }
                                     >
                                       <Trash2 className="size-4" />
-                                      Delete
+                                      {t("Delete")}
                                     </DropdownMenuItem>
                                   </DropdownMenuContent>
                                 </DropdownMenu>
@@ -219,21 +224,23 @@ export function WorkSpaceBoard({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              Delete &ldquo;{selected?.name}&rdquo;?
+              {t("Delete {workspace}?").replace(
+                "{workspace}",
+                selected?.name ?? "",
+              )}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              This permanently deletes the workspace, including its doc and
-              canvas. It can&apos;t be undone.
+              {t("This permanently deletes the workspace, including its doc and canvas. It can't be undone.")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("Cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={handleDelete}
               disabled={!!isDeleting}
             >
-              {isDeleting ? "Deleting..." : "Delete"}
+              {t(isDeleting ? "Deleting..." : "Delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
