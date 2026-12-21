@@ -1,0 +1,8 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build.environment]
+  # Next.js inlines NEXT_PUBLIC_* values into the client and middleware bundles, so
+  # finding them in the build output is expected. Only list keys here that are safe to
+  # publish. Real secrets (CLERK_SECRET_KEY, DATABASE_URL, DIRECT_URL,
+  # GOOGLE_GENERATIVE_AI_API_KEY) must stay covered by secrets scanning.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_TLDRAW_LICENSE_KEY"
