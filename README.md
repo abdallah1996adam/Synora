@@ -62,18 +62,6 @@ A generated workspace combines the collaborative document editor, live agent act
 
 ![Synora collaborative workspace](public/screenshots/synora-new-workspace.png)
 
-### Canvas Editor
-
-The canvas includes entity tables, relationship arrows, drawing tools, and tldraw editing controls.
-
-![Synora canvas editor](public/screenshots/synora-canvas.png)
-
-### Plan and Usage Dialog
-
-Synora shows active plan details and monthly agent prompt usage directly inside the application.
-
-![Synora plan usage](public/screenshots/synora-plan-usage.png)
-
 ### 🌍 Choose Your Language
 
 - English is the default language.
