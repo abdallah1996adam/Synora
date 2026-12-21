@@ -25,6 +25,8 @@ Synora is an AI-powered workspace that helps teams turn ideas into diagrams, spe
 
 ![Synora product experience](public/screenshots/synora-product.png)
 
+![Synora product experience](public/screenshots/synora-product2.png)
+
 ### 📝 Edit Collaborative Documents
 
 - Use a block-based editor powered by BlockNote.
@@ -72,21 +74,21 @@ A generated workspace combines the collaborative document editor, live agent act
 
 ## 🏗️ Technology
 
-| Area | Technology |
-| --- | --- |
-| Framework | Next.js 16 App Router |
-| Language | TypeScript |
-| Authentication | Clerk |
-| Organizations | Clerk Organizations |
-| Billing | Clerk Billing |
-| Database | PostgreSQL with Prisma |
-| Realtime | Supabase Realtime |
-| Collaboration | Yjs |
-| AI | Vercel AI SDK with Google Generative AI |
-| Canvas | tldraw and tldraw sync |
-| Document Editor | BlockNote |
-| Styling | Tailwind CSS |
-| UI Components | shadcn/ui and Radix UI |
+| Area            | Technology                              |
+| --------------- | --------------------------------------- |
+| Framework       | Next.js 16 App Router                   |
+| Language        | TypeScript                              |
+| Authentication  | Clerk                                   |
+| Organizations   | Clerk Organizations                     |
+| Billing         | Clerk Billing                           |
+| Database        | PostgreSQL with Prisma                  |
+| Realtime        | Supabase Realtime                       |
+| Collaboration   | Yjs                                     |
+| AI              | Vercel AI SDK with Google Generative AI |
+| Canvas          | tldraw and tldraw sync                  |
+| Document Editor | BlockNote                               |
+| Styling         | Tailwind CSS                            |
+| UI Components   | shadcn/ui and Radix UI                  |
 
 ---
 
@@ -134,12 +136,12 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## 📜 Available Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Start the production server |
-| `npm run lint` | Run ESLint |
+| Command         | Purpose                      |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the development server |
+| `npm run build` | Create a production build    |
+| `npm run start` | Start the production server  |
+| `npm run lint`  | Run ESLint                   |
 
 ---
 
@@ -156,7 +158,6 @@ The app automatically falls back to server-side Gemini transcription when the br
 Synora is an active development project. The core landing experience, authentication, workspace management, AI canvas and document surfaces, collaboration, public sharing, billing integrations, voice input, and PDF export are implemented. Additional plans and workflows may evolve.
 
 ---
-
 
 <p align="center">
   Built for collaborative, AI-assisted work.

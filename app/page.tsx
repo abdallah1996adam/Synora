@@ -466,18 +466,19 @@ export default async function Home() {
             <p className="mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
               {t(closing.subtitle)}
             </p>
-            <StartBuildingCta className="mt-8">{t(closing.cta)}</StartBuildingCta>
+            <StartBuildingCta className="mt-8">
+              {t(closing.cta)}
+            </StartBuildingCta>
           </div>
           <Image
             src="/brand/mascot-dark.png"
-              alt={t(closing.mascotAlt)}
+            alt={t(closing.mascotAlt)}
             width={240}
             height={240}
             className="mx-auto h-auto w-48 sm:w-60"
           />
         </div>
       </section>
-
     </main>
   );
 }

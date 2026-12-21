@@ -28,8 +28,7 @@ export const landingContent = {
       {
         number: "01",
         title: "Describe it",
-        description:
-          "Tell the agent what you're building in plain language.",
+        description: "Tell the agent what you're building in plain language.",
       },
       {
         number: "02",
