@@ -223,6 +223,12 @@ const french: Record<string, string> = {
     "La reconnaissance vocale est indisponible. Veuillez réessayer.",
   "No speech was detected. Please try again.":
     "Aucune parole détectée. Veuillez réessayer.",
+  "Speech recognition requires a secure HTTPS or localhost connection.":
+    "La reconnaissance vocale nécessite une connexion HTTPS sécurisée ou localhost.",
+  "Microphone access isn't available in this browser.":
+    "L'accès au microphone n'est pas disponible dans ce navigateur.",
+  "Microphone access could not be started. Check your microphone and try again.":
+    "L'accès au microphone n'a pas pu démarrer. Vérifiez votre microphone, puis réessayez.",
   English: "English",
   "Switch to English": "Passer en anglais",
   "Switch to French": "Passer en français",

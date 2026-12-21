@@ -29,10 +29,10 @@ export function SiteHeader() {
         className="flex items-center"
       >
         <Image
-          src="/brand/logo-navbar-dark.png"
+          src="/brand/Synora-logo-theme.png"
           alt="Synora"
-          width={314}
-          height={160}
+          width={1024}
+          height={1024}
           className="h-9 w-auto"
           priority
         />

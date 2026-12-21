@@ -25,8 +25,8 @@ const geistMono = Geist_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const cookieStore = await cookies();
-  const locale: Locale =
-    cookieStore.get("synora-locale")?.value === "en" ? "en" : "fr";
+  const savedLocale = cookieStore.get("synora-locale")?.value;
+  const locale: Locale = savedLocale === "fr" ? "fr" : "en";
   return {
     title: "Synora",
     description: translate(
@@ -38,7 +38,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const cookieStore = await cookies();
-  const locale: Locale = cookieStore.get("synora-locale")?.value === "en" ? "en" : "fr";
+  const savedLocale = cookieStore.get("synora-locale")?.value;
+  const locale: Locale = savedLocale === "fr" ? "fr" : "en";
 
   return (
     <ClerkProvider

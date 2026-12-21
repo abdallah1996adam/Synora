@@ -104,9 +104,6 @@ export const landingContent = {
     cta: "Start building free",
     mascotAlt: "Synora mascot",
   },
-  footer: {
-    text: "Made with love by Adam",
-  },
   mocks: {
     canvas: {
       diagramTypes: ["Flowchart", "ERD", "Architecture", "Org chart"],

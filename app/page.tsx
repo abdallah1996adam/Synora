@@ -223,7 +223,7 @@ const featureMocks = {
 export default async function Home() {
   const locale = await getServerLocale();
   const t = (text: string) => translate(locale, text);
-  const { hero, audiences, howItWorks, features, pricing, closing, footer } =
+  const { hero, audiences, howItWorks, features, pricing, closing } =
     landingContent;
   const PRICING_TABS =
     "rounded-full px-5 py-1.5 data-active:bg-primary data-active:text-primary-foreground dark:data-active:bg-primary dark!data-active:text-primary-foreground";
@@ -478,11 +478,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-border px-6 py-8 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-          {t(footer.text)}
-        </p>
-      </footer>
     </main>
   );
 }

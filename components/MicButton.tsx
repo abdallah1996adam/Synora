@@ -50,6 +50,9 @@ export function MicButton({
   );
   const [listening, setListening] = useState(false);
   const recognitionRef = useRef<Recognition | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const recorderChunksRef = useRef<Blob[]>([]);
   const { locale } = useLocale();
   const t = useTranslate();
 
@@ -61,17 +64,133 @@ export function MicButton({
   useEffect(() => {
     if (!disabled || !listening) return;
     recognitionRef.current?.abort();
-    setListening(false);
+    recorderRef.current?.stop();
   }, [disabled, listening]);
 
-  const toggle = () => {
+  const startServerFallback = async (base: string) => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      streamRef.current = stream;
+      recorderChunksRef.current = [];
+
+      const mimeType =
+        MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? "audio/webm;codecs=opus"
+          : MediaRecorder.isTypeSupported("audio/ogg;codecs=opus")
+            ? "audio/ogg;codecs=opus"
+            : "";
+      const recorder = new MediaRecorder(
+        stream,
+        mimeType ? { mimeType } : undefined,
+      );
+      recorderRef.current = recorder;
+
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) recorderChunksRef.current.push(event.data);
+      };
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+        recorderRef.current = null;
+        setListening(false);
+
+        const blob = new Blob(recorderChunksRef.current, {
+          type: recorder.mimeType || "audio/webm",
+        });
+        recorderChunksRef.current = [];
+        if (blob.size === 0) {
+          toast.error(t("No speech was detected. Please try again."));
+          return;
+        }
+
+        try {
+          const data = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const result = String(reader.result);
+              resolve(result.slice(result.indexOf(",") + 1));
+            };
+            reader.onerror = () => reject(reader.error);
+            reader.readAsDataURL(blob);
+          });
+          const response = await fetch("/api/transcribe", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              audio: data,
+              mediaType: blob.type,
+              language: locale === "fr" ? "fr-FR" : "en-US",
+            }),
+          });
+          if (!response.ok) {
+            throw new Error("Transcription failed");
+          }
+          const payload = await response.json() as { text?: string };
+          const transcript = payload.text?.trim();
+          if (transcript) {
+            onChange([base, transcript].filter(Boolean).join(" "));
+          } else {
+            toast.error(t("No speech was detected. Please try again."));
+          }
+        } catch {
+          toast.error(t("Speech recognition is unavailable right now. Please try again."));
+        }
+      };
+
+      recorder.start();
+      setListening(true);
+    } catch (error) {
+      const name = error instanceof DOMException ? error.name : "";
+      const message =
+        name === "NotAllowedError" || name === "PermissionDeniedError"
+          ? "Microphone permission was denied. Allow microphone access in your browser settings."
+          : name === "NotFoundError"
+            ? "No microphone was found. Connect a microphone and try again."
+            : "Microphone access could not be started. Check your microphone and try again.";
+      toast.error(t(message));
+    }
+  };
+
+  const toggle = async () => {
     if (listening) {
-      recognitionRef.current?.stop();
+      if (recorderRef.current?.state === "recording") {
+        recorderRef.current.stop();
+      } else {
+        recognitionRef.current?.stop();
+      }
       return;
     }
 
     const Recognition = getRecognition();
-    if (!Recognition) return;
+    if (!Recognition) {
+      toast.error(t("Speech dictation isn't supported by this browser."));
+      return;
+    }
+
+    if (!window.isSecureContext) {
+      toast.error(t("Speech recognition requires a secure HTTPS or localhost connection."));
+      return;
+    }
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      toast.error(t("Microphone access isn't available in this browser."));
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((track) => track.stop());
+    } catch (error) {
+      const name = error instanceof DOMException ? error.name : "";
+      const message =
+        name === "NotAllowedError" || name === "PermissionDeniedError"
+          ? "Microphone permission was denied. Allow microphone access in your browser settings."
+          : name === "NotFoundError"
+            ? "No microphone was found. Connect a microphone and try again."
+            : "Microphone access could not be started. Check your microphone and try again.";
+      toast.error(t(message));
+      return;
+    }
 
     const recognition = new Recognition();
     recognition.continuous = true;
@@ -92,6 +211,10 @@ export function MicButton({
     };
     recognition.onerror = ({ error }) => {
       setListening(false);
+      if (error === "network") {
+        void startServerFallback(base);
+        return;
+      }
       const message =
         error === "not-allowed" || error === "service-not-allowed"
           ? "Microphone permission was denied. Allow microphone access in your browser settings."

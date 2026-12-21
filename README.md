@@ -1,149 +1,211 @@
 # ✨ Synora
 
-#### One AI agent. Two surfaces. One collaborative workspace.
+**One AI agent. A shared canvas. Collaborative documents.**
 
-Synora is an agentic workspace where humans and AI work side by side in real time.
+Synora is an AI-powered workspace that helps teams turn ideas into diagrams, specifications, and organized work. It combines a conversational agent, an interactive canvas, and a collaborative document editor in one focused environment.
 
-Chat with an AI agent that can draw on an interactive canvas and write structured documents simultaneously. Describe what you want to build, and Synora turns your ideas into visual diagrams and written specifications — all in one shared workspace.
-
-Instead of switching between tools, your team and your AI agent work together in the same place.
+![Synora landing page](public/screenshots/synora-home.png)
 
 ---
 
-## 💡 The Idea
+## 🚀 What You Can Do
 
-Imagine asking:
+### 🤖 Work with an AI Agent
 
-> "Design a database schema for an e-commerce platform and document it."
+- Describe a project in natural language or with voice input.
+- Ask the agent to create or update a canvas, document, or both.
+- Keep humans in control of the result with surface-specific instructions.
 
-Synora will:
+### 🎨 Build on the Interactive Canvas
 
-- Draw an Entity Relationship Diagram (ERD) directly on the canvas.
-- Write the corresponding technical specification in the document.
-- Connect tables, columns, primary keys and foreign keys.
-- Let your team collaborate with the AI agent in real time.
+- Create flowcharts, ERDs, architecture diagrams, and org charts.
+- Use custom entity-table shapes with primary and foreign key badges.
+- Connect related tables and entities with relationship arrows.
+- Collaborate live with teammates and visible cursors.
 
-You can also control where the agent works:
+![Synora product experience](public/screenshots/synora-product.png)
 
-- **"Just the document"** → The agent only edits the document.
-- **"Only update the canvas"** → The agent works exclusively on the canvas.
-- **"Update both"** → The agent coordinates changes across both surfaces.
+### 📝 Edit Collaborative Documents
 
-**The goal: Turn conversations into structured, collaborative work.**
+- Use a block-based editor powered by BlockNote.
+- Generate specifications from canvas work and natural-language requests.
+- Rewrite, summarize, and structure content with the AI agent.
+- Edit together in real time through Yjs and Supabase Realtime.
 
----
+### 👥 Manage Shared Workspaces
 
-## 🚀 Features and goals
-
-### 🤖 Agentic AI Workspace
-
-- Chat-based AI agent working across two surfaces: canvas and document.
-- Generate diagrams and technical documentation from natural language.
-- Context-aware actions with control over which surface the agent can modify.
-- AI-powered workspace creation from text or voice descriptions.
-
-### 🎨 Interactive Canvas
-
-- Built with [tldraw](https://tldraw.dev/).
-- Custom ERD table shapes with editable columns.
-- Primary Key (PK) and Foreign Key (FK) badges.
-- Relationship arrows that snap directly to table rows.
-- Real-time collaboration with live cursors.
-
-### 📝 Collaborative Documentation
-
-- Block-based editor powered by [BlockNote](https://www.blocknotejs.org/).
-- Real-time editing and live cursors.
-- Conflict-free collaboration powered by Yjs.
-- Synchronization through Supabase Realtime.
-
-### 👥 Team Collaboration
-
-- Organization-based workspaces with Clerk Organizations.
-- Shared access to workspaces across team members.
-- Real-time collaboration on both canvas and document.
-- Public read-only sharing links.
-
-### 📊 Workspace Management
-
-- Dashboard to create workspaces from natural language descriptions.
-- Voice and text-based workspace creation.
-- Kanban-style workspace board with drag-and-drop functionality.
-- PDF export for documents and canvas diagrams.
-
-### 💳 Billing and Usage
-
-- Subscription management with Clerk Billing.
-- Per-seat team plans.
-- Usage tracking and plan limits.
+- Create workspaces from descriptions or voice input.
+- Organize work with a Kanban-style team board.
+- Collaborate within Clerk organizations.
+- Share read-only public workspace links.
+- Export workspace documents and canvas diagrams to PDF.
 
 ---
 
-## 🏗️ Tech Stack
+## 🖼️ Application Screenshots
 
-| Area                           | Technology                           |
-| ------------------------------ | ------------------------------------ |
-| Framework                      | Next.js (App Router, Server Actions) |
-| Authentication & Organizations | Clerk                                |
-| Billing                        | Clerk Billing                        |
-| Database                       | Supabase (PostgreSQL)                |
-| Realtime                       | Supabase Realtime                    |
-| ORM                            | Prisma                               |
-| AI Integration                 | Vercel AI SDK + Google Gemini        |
-| Canvas                         | tldraw + tldraw sync                 |
-| Document Editor                | BlockNote                            |
-| Collaboration                  | Yjs                                  |
-| Styling                        | Tailwind CSS                         |
-| UI Components                  | shadcn/ui                            |
+### Workspace Dashboard
 
----
+The dashboard provides a guided workspace prompt, voice dictation entry, quick-start examples, and recent workspace access.
 
-## 🧠 How It Works
+![Synora dashboard](public/screenshots/synora-dashboard.png)
 
-Synora brings three components together:
+### Workspace Board
 
-1. **The Agent:** Understands natural language instructions, interprets user intent, and decides which workspace surface to interact with.
-2. **The Canvas:** Provides a visual environment where the agent can create and modify diagrams, relationships, and structured elements.
-3. **The Document:** Provides a structured writing environment where the agent generates specifications, explanations, and technical documentation.
+The workspace board organizes projects across Planning, In Progress, In Review, and Done.
 
-All three work together in a shared environment where humans remain in control.
+![Synora workspace board](public/screenshots/synora-workspace-board.png)
 
----
+### Collaborative Workspace
 
-## 🗺️ Roadmap
+A generated workspace combines the collaborative document editor, live agent actions, and an interactive tldraw canvas.
 
-- [ ] Core workspace architecture
-- [ ] AI chat interface and agent orchestration
-- [ ] Canvas integration with tldraw
-- [ ] Custom ERD table shapes and relationships
-- [ ] BlockNote document editor
-- [ ] AI-generated diagrams and documentation
-- [ ] Surface-specific agent instructions
-- [ ] Real-time document collaboration with Yjs
-- [ ] Real-time canvas collaboration with tldraw sync
-- [ ] Authentication and organization management
-- [ ] Shared team workspaces
-- [ ] Workspace dashboard and Kanban board
-- [ ] Voice-based workspace creation
-- [ ] Public sharing and PDF export
-- [ ] Subscription management and usage tracking
+![Synora collaborative workspace](public/screenshots/synora-new-workspace.png)
+
+### Canvas Editor
+
+The canvas includes entity tables, relationship arrows, drawing tools, and tldraw editing controls.
+
+![Synora canvas editor](public/screenshots/synora-canvas.png)
+
+### Plan and Usage Dialog
+
+Synora shows active plan details and monthly agent prompt usage directly inside the application.
+
+![Synora plan usage](public/screenshots/synora-plan-usage.png)
+
+### 🌍 Choose Your Language
+
+- English is the default language.
+- Switch manually between English and French from the navigation bar.
+- Locale selection is persisted in a browser cookie.
 
 ---
 
-## 🎯 Vision
+## 🧭 How It Works
 
-Most AI tools generate text. Some generate diagrams.
+![How Synora works](public/screenshots/synora-how-it-works.png)
 
-Synora aims to go further by providing a shared environment where an AI agent can actively create, modify, and coordinate structured work across multiple surfaces while a team collaborates alongside it.
-
-**The vision: Make AI a collaborative teammate, not just a chatbot.**
-
----
-
-## 🚧 Project Status
-
-Synora is currently under active development. Features and architecture may evolve as the project progresses.
+1. **Describe it** — explain what you want to build in plain language.
+2. **Let the agent draw** — generate diagrams, specifications, and project structures.
+3. **Create together** — edit and collaborate across canvas, documents, and the team board.
 
 ---
 
-_Built with curiosity, a passion for agentic AI, and the belief that the future of work is collaborative._
+## 💳 Plans
+
+The landing page includes a responsive pricing section for Personal and Team plans.
+
+![Synora pricing](public/screenshots/synora-pricing.png)
+
+Current in-app plan features include:
+
+- **Free:** 20 agent prompts per month, up to 3 workspaces, collaboration, and voice input.
+- **Pro:** unlimited workspaces, public share links, PDF export, and 500 agent prompts per month.
+- **Team:** organization-oriented plans for collaborative work.
+
+Plan availability and billing are managed through Clerk Billing.
+
+---
+
+## 🏗️ Technology
+
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js 16 App Router |
+| Language | TypeScript |
+| Authentication | Clerk |
+| Organizations | Clerk Organizations |
+| Billing | Clerk Billing |
+| Database | PostgreSQL with Prisma |
+| Realtime | Supabase Realtime |
+| Collaboration | Yjs |
+| AI | Vercel AI SDK with Google Generative AI |
+| Canvas | tldraw and tldraw sync |
+| Document Editor | BlockNote |
+| Styling | Tailwind CSS |
+| UI Components | shadcn/ui and Radix UI |
+
+---
+
+## ⚙️ Local Setup
+
+### Requirements
+
+- Node.js 20 or newer
+- npm
+- A PostgreSQL database
+- Clerk application credentials
+- Supabase project credentials
+- Google Generative AI API key
+
+### Installation
+
+```bash
+git clone https://github.com/abdallah1996adam/Synora.git
+cd Synora
+npm install
+```
+
+Create a `.env` file in the project root:
+
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+DATABASE_URL=
+DIRECT_URL=
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+GOOGLE_GENERATIVE_AI_API_KEY=
+```
+
+Apply the Prisma schema and start the development server:
+
+```bash
+npx prisma generate
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+---
+
+## 📜 Available Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
+
+---
+
+## 🎤 Voice Dictation
+
+Voice dictation uses the browser Web Speech API. For the best experience:
+
+- Use a Chromium-based browser.
+- Open Synora over HTTPS or on `localhost`.
+- Allow microphone access when prompted.
+- Use an available microphone and a supported recognition language.
+
+The app automatically falls back to server-side Gemini transcription when the browser Web Speech recognition service reports a network error. It reports specific feedback for denied permissions, missing microphones, unsupported browsers, and transcription failures.
+
+---
+
+## 🗺️ Product Status
+
+Synora is an active development project. The core landing experience, authentication, workspace management, AI canvas and document surfaces, collaboration, public sharing, billing integrations, voice input, and PDF export are implemented. Additional plans and workflows may evolve.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome. Please open an issue for bugs or feature proposals, and submit focused pull requests with clear descriptions and verification steps.
+
+---
+
+<p align="center">
+  Built for collaborative, AI-assisted work.
+</p>
