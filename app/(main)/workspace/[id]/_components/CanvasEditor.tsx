@@ -175,7 +175,6 @@ export function CanvasEditor({
         colorScheme="dark"
         locale={locale}
         shapeUtils={shapeUtils}
-        licenseKey={process.env.NEXT_PUBLIC_TLDRAW_LICENSE_KEY}
       />
     </div>
   );

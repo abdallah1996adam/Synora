@@ -29,7 +29,6 @@ export function SharedCanvasViewer({
         bindingUtils={defaultBindingUtils}
         colorScheme="dark"
         locale={locale}
-        licenseKey={process.env.NEXT_PUBLIC_TLDRAW_LICENSE_KEY}
         onMount={(editor: Editor) => {
           editor.updateInstanceState({ isReadonly: true });
         }}
