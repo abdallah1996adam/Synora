@@ -50,7 +50,7 @@ Synora is an AI-powered workspace that helps teams turn ideas into diagrams, spe
 
 The dashboard provides a guided workspace prompt, voice dictation entry, quick-start examples, and recent workspace access.
 
-![Synora dashboard](public/screenshots/synora-dashboard.png)
+![Synora dashboard](public/screenshots/Dashboard.png)
 
 ### Workspace Board
 
