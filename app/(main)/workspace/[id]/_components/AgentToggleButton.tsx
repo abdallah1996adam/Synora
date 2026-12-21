@@ -34,9 +34,12 @@ export function AgentToggleButton({
   useEffect(() => {
     if (!initialPrompt || promptSent.current || !canvasEditor || !docEditor)
       return;
-    promptSent.current = true;
-    chat.sendMessage({ text: initialPrompt });
-    router.replace(pathname, { scroll: false });
+    const frame = window.requestAnimationFrame(() => {
+      promptSent.current = true;
+      chat.sendMessage({ text: initialPrompt });
+      router.replace(pathname, { scroll: false });
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [initialPrompt, canvasEditor, docEditor, chat, router, pathname]);
 
   return (

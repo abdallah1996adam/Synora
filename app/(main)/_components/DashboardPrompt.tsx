@@ -50,7 +50,7 @@ export function DashboardPrompt() {
     if ("limit" in result) return openUpgrade(UPGRADE_REASONS[result.limit]);
     toast.success(t("Workspace created!"), { duration: 4000 });
     router.push(
-      `/workspace/${result.workspace.id}?prompt=${encodeURIComponent(trimmed)}`,
+      `/workspace/${result.workspace.id}?view=both&prompt=${encodeURIComponent(trimmed)}`,
     );
   };
 

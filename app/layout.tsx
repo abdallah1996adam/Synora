@@ -33,6 +33,10 @@ export async function generateMetadata(): Promise<Metadata> {
       locale,
       "A shared workspace for turning ideas into plans with an AI agent.",
     ),
+    icons: {
+      icon: "/brand/Synora-logo-theme.png",
+      apple: "/brand/Synora-logo-theme.png",
+    },
   };
 }
 

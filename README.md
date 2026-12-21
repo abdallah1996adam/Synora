@@ -121,6 +121,10 @@ DIRECT_URL=
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 GOOGLE_GENERATIVE_AI_API_KEY=
+# Optional: custom tldraw sync server (falls back to the public demo server)
+NEXT_PUBLIC_TLDRAW_SYNC_URL=
+# Optional: paid tldraw license key
+NEXT_PUBLIC_TLDRAW_LICENSE_KEY=
 ```
 
 Apply the Prisma schema and start the development server:
